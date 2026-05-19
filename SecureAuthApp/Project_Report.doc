@@ -1,0 +1,63 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta charset="utf-8">
+    <title>Secure Authentication System Project Report</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; line-height: 1.6; }
+        h1, h2 { color: #2E74B5; }
+        .code { background-color: #f4f4f4; padding: 10px; font-family: 'Courier New', monospace; font-size: 10pt; }
+        .table { border-collapse: collapse; width: 100%; }
+        .table th, .table td { border: 1px solid black; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Project Report: Secure Authentication System</h1>
+    <h3 style="text-align: center;">Using JSP, JDBC, MySQL, and Apache Tomcat</h3>
+    <br>
+    
+    <h2>1. Introduction</h2>
+    <p>The objective of this project is to develop a highly secure user authentication system. Registration is restricted to users who verify their email addresses using a One-Time Password (OTP) sent directly to their inbox. Passwords are securely hashed before being stored in the database. The system prevents unverified users from accessing the application.</p>
+
+    <h2>2. Technology Stack</h2>
+    <ul>
+        <li><b>Frontend:</b> HTML, CSS, JSP (JavaServer Pages)</li>
+        <li><b>Backend:</b> Java Servlets</li>
+        <li><b>Database:</b> MySQL</li>
+        <li><b>Server:</b> Apache Tomcat</li>
+        <li><b>Libraries:</b> JavaMail API (for Email OTP), BCrypt (for password hashing), MySQL Connector (for JDBC)</li>
+    </ul>
+
+    <h2>3. Features Implemented</h2>
+    <ul>
+        <li><b>User Registration:</b> Collects user details securely.</li>
+        <li><b>Email OTP Verification:</b> Sends a dynamically generated 6-digit OTP to the provided email address over an SMTP connection.</li>
+        <li><b>Password Hashing:</b> Utilizes BCrypt to safely hash user passwords. Plain text passwords are not stored in the database.</li>
+        <li><b>Secure Login:</b> Verifies credentials and checks if the user's email has been verified via OTP before granting access.</li>
+        <li><b>Session Management:</b> Manages active user sessions inside the application dashboard and secure logout functionality.</li>
+    </ul>
+
+    <h2>4. Database Schema</h2>
+    <p>The system utilizes a single table to store user information, built precisely in MySQL:</p>
+    <table class="table">
+        <tr><th>Column</th><th>Data Type</th><th>Constraints</th></tr>
+        <tr><td>id</td><td>INT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+        <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+        <tr><td>email</td><td>VARCHAR(100)</td><td>NOT NULL, UNIQUE</td></tr>
+        <tr><td>password</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+        <tr><td>otp</td><td>VARCHAR(10)</td><td></td></tr>
+        <tr><td>is_verified</td><td>BOOLEAN</td><td>DEFAULT FALSE</td></tr>
+        <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td></tr>
+    </table>
+
+    <h2>5. Implementation Details and Workflows</h2>
+    <p><b>5.1 Registration Flow:</b> When a user submits the registration form, the system checks if the email already exists. If not, it hashes the password, creates a record with `is_verified` as false, generates a 6-digit OTP, saves the OTP into the database, and sends it via the JavaMail API to the user's email.</p>
+    <p><b>5.2 Verification Flow:</b> The user enters the received OTP. The system retrieves the user with the corresponding email and checks if the provided OTP matches the exact database entry. If it matches, the system updates `is_verified = true` and deletes the OTP for security.</p>
+    <p><b>5.3 Login Flow:</b> The system authenticates based on the email. It checks if the `is_verified` flag is successfully toggled to true. Then, the entered password is cross-checked using BCrypt with the stored hash.</p>
+
+    <h2>6. Conclusion</h2>
+    <p>A secure and efficient web-based authentication framework was successfully assembled. The framework incorporates advanced security features such as OTP email verification and BCrypt password hashing, making it resilient to cyber threats and capable of being deployed in real-world scenarios via an Apache Tomcat environment.</p>
+
+</body>
+</html>
